@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Raut — Software Developer | Full-Stack &amp; AI</title>
+<meta name="description" content="Pranav Raut — Software Developer building full-stack products and AI systems. MERN platforms, real-time Gemini voice agents, and deep-learning malware detection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e17; --bg2:#0f1626; --card:#111a2e; --card2:#152139;
+  --border:#1e2c47; --text:#e8edf7; --muted:#9aa8c3; --faint:#6b7a99;
+  --accent:#38bdf8; --accent2:#818cf8; --green:#34d399;
+  --radius:16px; --max:1100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--text);letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:var(--muted);font-size:.93rem;font-weight:500}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.nav-cta{border:1px solid var(--accent);color:var(--accent)!important;padding:7px 16px;border-radius:999px}
+.nav-cta:hover{background:rgba(56,189,248,.12)}
+
+/* Hero */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 320px at 15% 0%,rgba(56,189,248,.14),transparent 60%),
+  radial-gradient(700px 380px at 90% 10%,rgba(129,140,248,.13),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);
+  padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:500;margin-bottom:26px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+h1{font-size:clamp(2.6rem,6.5vw,4.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--muted);font-weight:600;margin-top:14px}
+.lede{max-width:680px;color:var(--muted);font-size:1.08rem;margin-top:20px}
+.lede strong{color:var(--text);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:.97rem;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#08111f}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--card)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.stat b{display:block;font-size:1.7rem;letter-spacing:-.02em;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.88rem}
+
+/* Sections */
+section{padding:84px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec-head{margin-bottom:42px}
+.kicker{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.86rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.025em;font-weight:800;margin-top:8px}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:10px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.about-grid p strong{color:var(--text)}
+.fact-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.fact-card h3{font-size:1rem;margin-bottom:14px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.93rem}
+.fact:last-child{border-bottom:none}
+.fact span:first-child{color:var(--faint)}
+.fact span:last-child{font-weight:600;text-align:right}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.project{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+.project:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.55)}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.project-icon{font-size:1.9rem;line-height:1}
+.project-date{font-family:'JetBrains Mono',monospace;color:var(--faint);font-size:.8rem;white-space:nowrap;padding-top:6px}
+.project h3{font-size:1.28rem;letter-spacing:-.015em;margin-top:16px}
+.project .sub{color:var(--accent);font-size:.92rem;font-weight:600;margin-top:2px}
+.project p{color:var(--muted);font-size:.96rem;margin-top:12px;flex:1}
+.metrics{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.metric{background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.28);border-radius:10px;padding:7px 12px;font-size:.84rem;color:var(--muted)}
+.metric b{color:var(--accent);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);border:1px solid var(--border);
+  background:rgba(255,255,255,.03);padding:4px 10px;border-radius:999px}
+.project-links{display:flex;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.project-links a{font-weight:600;font-size:.93rem}
+.more-projects{margin-top:26px;background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);
+  padding:22px 28px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+.more-projects p{color:var(--muted);font-size:.95rem}
+.more-projects b{color:var(--text)}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.skill-group h3{font-size:.98rem;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.86rem;font-weight:500;color:var(--text);background:rgba(129,140,248,.10);
+  border:1px solid rgba(129,140,248,.30);padding:5px 12px;border-radius:999px}
+
+/* Timeline / lists */
+.timeline{display:grid;gap:20px}
+.entry{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px}
+.entry-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.entry h3{font-size:1.12rem}
+.entry .org{color:var(--accent);font-weight:600;font-size:.95rem}
+.entry .when{font-family:'JetBrains Mono',monospace;color:var(--faint);font-size:.82rem;padding-top:4px;white-space:nowrap}
+.entry p,.entry li{color:var(--muted);font-size:.96rem}
+.entry ul{margin:12px 0 0 18px}
+.entry li{margin-bottom:6px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.list-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px}
+.list-card h3{font-size:1.05rem;margin-bottom:16px}
+.list-card ul{list-style:none}
+.list-card li{color:var(--muted);font-size:.96rem;padding:9px 0;border-bottom:1px solid var(--border);display:flex;gap:11px}
+.list-card li:last-child{border-bottom:none}
+.list-card li::before{content:"▸";color:var(--accent);font-weight:700}
+.list-card li b{color:var(--text);font-weight:600}
+
+/* Contact / footer */
+.contact{text-align:center;padding:96px 0}
+.contact h2{font-size:clamp(2rem,5vw,3rem)}
+.contact p{color:var(--muted);max-width:560px;margin:16px auto 0}
+.contact .cta-row{justify-content:center}
+footer{border-top:1px solid var(--border);padding:30px 0;color:var(--faint);font-size:.9rem}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-links{display:flex;gap:22px}
+.foot-links a{color:var(--muted)}
+
+/* Responsive */
+@media(max-width:900px){
+  .projects,.two-col{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links li:not(:last-child){display:none}
+  .hero{padding:72px 0 64px}
+  section{padding:60px 0}
+  .skills{grid-template-columns:1fr}
+  .btn{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">Pranav<span>.</span>Raut</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Open to software development &amp; AI product engineering internships</div>
+    <h1>Hi, I'm <span class="grad">Pranav Raut</span></h1>
+    <p class="role">Software Developer | Full-Stack &amp; AI</p>
+    <p class="lede">I build <strong>full-stack products and AI systems</strong> — MERN platforms with tested, secure backends, a real-time Gemini voice agent, and deep-learning malware detection. Final-year B.Tech Computer Engineering student, two-time hackathon finalist, and AWS Certified Cloud Practitioner.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View Projects →</a>
+      <a class="btn btn-ghost" href="https://github.com/Pranav17-R" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/pranav-raut-2a2038295" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:pranavraut9220@gmail.com">Email Me</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>47/47</b><span>Automated tests passing in DBFreedom</span></div>
+      <div class="stat"><b>100%</b><span>Malware recall — zero-day detection model</span></div>
+      <div class="stat"><b>4</b><span>Featured full-stack &amp; AI projects</span></div>
+      <div class="stat"><b>2×</b><span>Hackathon finalist</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="kicker">01 · About</div>
+      <h2>Developer who ships products, not just code</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a final-year <strong>B.Tech Computer Engineering</strong> student at K. K. Wagh Institute, Nashik, focused on becoming a software developer who can build the product <em>and</em> integrate AI into it.</p>
+        <p>My work spans both sides: <strong>DBFreedom</strong>, a MERN toolkit for database vendor lock-in detection with 47 passing automated tests and security controls like JWT auth and SSRF protection; <strong>CarePoint ClinicLine</strong>, a real-time voice AI receptionist powered by Gemini function calling; and a <strong>hybrid CNN + autoencoder</strong> system that detects zero-day malware.</p>
+        <p>I'm currently looking for <strong>software development / AI product engineering internships</strong> where I can contribute to real products and grow fast.</p>
+      </div>
+      <div class="fact-card">
+        <h3>Quick Facts</h3>
+        <div class="fact"><span>Location</span><span>Nashik, Maharashtra</span></div>
+        <div class="fact"><span>Education</span><span>B.Tech CSE, 2023–2027</span></div>
+        <div class="fact"><span>CGPA</span><span>7.89 / 10</span></div>
+        <div class="fact"><span>Focus</span><span>Full-Stack &amp; AI</span></div>
+        <div class="fact"><span>Certification</span><span>AWS Cloud Practitioner</span></div>
+        <div class="fact"><span>Status</span><span>Open to internships</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">02 · Projects</div>
+      <h2>Featured Projects</h2>
+      <p>Real, working systems — each with source code on GitHub and measurable results.</p>
+    </div>
+
+    <div class="projects">
+      <article class="project reveal">
+        <div class="project-top"><div class="project-icon">🛡️</div><div class="project-date">Nov 2026</div></div>
+        <h3>DBFreedom</h3>
+        <div class="sub">Database Vendor Lock-In Detection &amp; Migration Toolkit</div>
+        <p>MERN toolkit that scans SQL scripts with a custom JavaScript tokenizer and flags vendor lock-in constructs with line numbers, explanations, and alternative code. A migration estimator scores complexity between DBMS pairs with a prioritized remediation roadmap and person-day estimates. Secured with JWT authentication, per-user ownership checks, rate limiting, and SSRF protection, with PDF/CSV audit export.</p>
+        <div class="metrics">
+          <div class="metric"><b>47</b> tests, all passing</div>
+          <div class="metric"><b>23</b> dialect rules</div>
+          <div class="metric"><b>3</b> DBMS dialects</div>
+        </div>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Tailwind CSS</span><span class="tag">Vitest</span></div>
+        <div class="project-links"><a href="https://github.com/Pranav17-R/DBFreedom" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top"><div class="project-icon">🎙️</div><div class="project-date">Nov 2026</div></div>
+        <h3>CarePoint ClinicLine</h3>
+        <div class="sub">Voice AI Receptionist</div>
+        <p>Real-time conversational voice assistant for a medical clinic. Callers talk naturally with an AI receptionist that checks doctor availability, books appointments, and cancels bookings through live Google Gemini function calling — streamed over WebSockets with a live dashboard.</p>
+        <div class="metrics">
+          <div class="metric"><b>Live</b> Gemini function calling</div>
+          <div class="metric"><b>Real-time</b> voice pipeline</div>
+        </div>
+        <div class="tags"><span class="tag">Pipecat</span><span class="tag">Gemini API</span><span class="tag">ElevenLabs</span><span class="tag">Silero VAD</span><span class="tag">FastAPI</span><span class="tag">WebSockets</span></div>
+        <div class="project-links"><a href="https://github.com/Pranav17-R/voice-agent-receptionist" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top"><div class="project-icon">🦠</div><div class="project-date">Jan – Sep 2026</div></div>
+        <h3>Zero-Day Malware Detection</h3>
+        <div class="sub">Hybrid Deep-Learning Detector · Final-Year Project</div>
+        <p>Converts files to grayscale byte-images and classifies them with a PyTorch CNN trained on the Malimg dataset (25 malware families + Benign). A convolutional autoencoder trained only on benign files flags zero-day malware by reconstruction-error threshold, served through a FastAPI backend.</p>
+        <div class="metrics">
+          <div class="metric"><b>96.5%</b> accuracy</div>
+          <div class="metric"><b>100%</b> malware recall</div>
+          <div class="metric"><b>95.0%</b> specificity</div>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">Autoencoder</span><span class="tag">FastAPI</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Pranav17-R/Zero-Day-Malware-Detection" target="_blank" rel="noopener">GitHub →</a>
+          <a href="https://zero-day-ev06.onrender.com/" target="_blank" rel="noopener">Live Demo →</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top"><div class="project-icon">📊</div><div class="project-date">Aug – Oct 2025</div></div>
+        <h3>ShodhCode</h3>
+        <div class="sub">Coding Analytics Platform</div>
+        <p>Tracks coding practice and visualizes topic-wise strengths and weaknesses in an interactive dashboard. A recommendation engine suggests problems by topic performance and rising difficulty, with charts for activity and learning trends over time.</p>
+        <div class="metrics">
+          <div class="metric"><b>Topic-wise</b> analytics</div>
+          <div class="metric"><b>Smart</b> recommendations</div>
+        </div>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Pranav17-R/Shodhcode" target="_blank" rel="noopener">GitHub →</a>
+          <a href="https://shodh-code-1.onrender.com/" target="_blank" rel="noopener">Live Demo →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="more-projects reveal">
+      <p><b>More on GitHub:</b> Trishul Krushi Kendra · Smart City Housing · PizzaDesk</p>
+      <a href="https://github.com/Pranav17-R" target="_blank" rel="noopener"><b>View all repositories →</b></a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">03 · Skills</div>
+      <h2>Technical Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="skill-group reveal"><h3>💻 Languages</h3><div class="chips">
+        <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">C++</span><span class="chip">SQL</span></div></div>
+      <div class="skill-group reveal"><h3>🎨 Frontend</h3><div class="chips">
+        <span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span></div></div>
+      <div class="skill-group reveal"><h3>⚙️ Backend</h3><div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">JWT Auth</span><span class="chip">WebSockets</span></div></div>
+      <div class="skill-group reveal"><h3>🤖 AI / ML</h3><div class="chips">
+        <span class="chip">PyTorch</span><span class="chip">CNNs</span><span class="chip">Autoencoders</span><span class="chip">Gemini API</span><span class="chip">Pipecat</span><span class="chip">ElevenLabs</span></div></div>
+      <div class="skill-group reveal"><h3>🗄️ Databases &amp; Cloud</h3><div class="chips">
+        <span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">Firebase</span><span class="chip">AWS</span></div></div>
+      <div class="skill-group reveal"><h3>🛠️ Tools &amp; Core</h3><div class="chips">
+        <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Postman</span><span class="chip">Vitest</span><span class="chip">Supertest</span><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">DBMS</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">04 · Journey</div>
+      <h2>Experience &amp; Education</h2>
+    </div>
+    <div class="timeline">
+      <div class="entry reveal">
+        <div class="entry-head">
+          <div><h3>Web Development &amp; Designing Intern</h3><div class="org">Oasis Infobyte (AICTE OIB-SIP) · Remote</div></div>
+          <div class="when">May – Jun 2026</div>
+        </div>
+        <ul>
+          <li>Built a MERN-stack pizza delivery application where users customize pizzas (type, sauce, extras) and add them to a cart.</li>
+          <li>Designed and implemented RESTful APIs supporting full CRUD operations backed by MongoDB, using Git and GitHub for version control.</li>
+        </ul>
+      </div>
+      <div class="entry reveal">
+        <div class="entry-head">
+          <div><h3>B.Tech in Computer Engineering</h3><div class="org">K. K. Wagh Institute of Engineering Education and Research, Nashik</div></div>
+          <div class="when">2023 – 2027</div>
+        </div>
+        <p style="margin-top:10px">CGPA <b style="color:var(--text)">7.89 / 10</b> · HSC (Class XII) 2022 — 82.67% · SSC (Class X) 2020 — 92.20%</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px">
+      <div class="list-card reveal">
+        <h3>🏅 Certifications</h3>
+        <ul>
+          <li><span><b>AWS Certified Cloud Practitioner</b></span></li>
+          <li><span><b>RDBMS</b> — Spoken Tutorial, IIT Bombay</span></li>
+          <li><span><b>Full Stack Web Development</b> — Udemy</span></li>
+        </ul>
+      </div>
+      <div class="list-card reveal">
+        <h3>🏆 Achievements &amp; Leadership</h3>
+        <ul>
+          <li><span>Finalist — <b>Central India Hackathon</b></span></li>
+          <li><span>Finalist — <b>SKN Sinhagad Hackathon</b></span></li>
+          <li><span><b>First Prize</b> — PBL Project Competition</span></li>
+          <li><span><b>NSS Coordinator</b>; Co-Head, Maffick Acting Committee</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="kicker">05 · Contact</div>
+    <h2>Let's build something together</h2>
+    <p>I'm looking for software development and AI product engineering internship opportunities. The fastest way to reach me is email — I usually reply within a day.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:pranavraut9220@gmail.com">pranavraut9220@gmail.com</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/pranav-raut-2a2038295" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Pranav17-R" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© <span id="year">2026</span> Pranav Raut · Nashik, Maharashtra</div>
+    <div class="foot-links">
+      <a href="https://github.com/Pranav17-R" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/pranav-raut-2a2038295" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:pranavraut9220@gmail.com">Email</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
